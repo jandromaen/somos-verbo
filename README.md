@@ -24,6 +24,7 @@ npm run dev
 | `npm test` | Tests de Vitest |
 | `npm run check:contenido` | Valida los textos de los 1.000 versículos en `contenido/versiculos/` |
 | `npm run db:seed:generate` | Regenera `supabase/seed/seed.sql` a partir del catálogo y los textos |
+| `npm run printful:comprobar` | Contrasta variantes y área de impresión con Printful. Solo lee. Necesita `PRINTFUL_TOKEN` |
 | `npm run check:pendientes` | Lista los datos de negocio sin rellenar en `src/config/tienda.ts`. Falla si queda alguno. |
 
 ## Variables de entorno
@@ -59,3 +60,23 @@ Cada push a otra rama genera una URL de vista previa, que aparece en el propio p
 - Se aplican desde GitHub: **Actions → «Base de datos» → Run workflow**. Necesita los secretos `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_REF` y `SUPABASE_DB_PASSWORD` en **Settings → Secrets and variables → Actions**.
 - Los tests (`tests/db.test.ts`) aplican migraciones y seed en un Postgres embebido y comprueban RLS, stock e idempotencia.
 - Una tarea diaria de GitHub Actions («Mantener Supabase activo», 05:00 UTC) hace una lectura mínima para que Supabase gratuito no se pause. Los Cron Triggers de Cloudflare hacían fallar el despliegue automático; `worker.ts` conserva el manejador por si se reactivan.
+
+## Pedidos: Stripe → Printful
+
+`POST /api/checkout` recibe `[{ slug, talla, cantidad }]` y devuelve la URL de pago. Cuando Stripe confirma el cobro, `/api/stripe/webhook` crea el pedido en Printful con el archivo `public/estampados/{slug}.png`. Un aviso repetido no duplica el pedido.
+
+**Todos los pedidos entran en Printful como borrador**: no se fabrican ni se cobran hasta confirmarlos en su panel. Con `PRINTFUL_CONFIRMAR=si` pasan directos a fabricación, salvo los pagos de prueba y los envíos a Canarias, Ceuta y Melilla, que siguen en borrador.
+
+Secretos en Cloudflare (Worker → Settings → Variables and Secrets), nunca en el repositorio:
+
+| Variable | De dónde sale |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | Stripe → Desarrolladores → Claves de API. Empezar con la de prueba |
+| `STRIPE_WEBHOOK_SECRET` | Stripe → Webhooks → destino `{web}/api/stripe/webhook`, eventos `checkout.session.completed` y `checkout.session.async_payment_succeeded` |
+| `PRINTFUL_TOKEN` | Printful → token privado de la tienda API, con permiso de pedidos |
+| `PRINTFUL_STORE_ID` | Solo si el token es de toda la cuenta |
+| `PRINTFUL_CONFIRMAR` | Opcional. `si` para fabricar sin revisar |
+
+`NEXT_PUBLIC_SITE_URL` tiene que ser la dirección pública de la web: Printful descarga de ahí los estampados.
+
+Todavía no existe: guardar los pedidos en Supabase, emails al cliente, seguimiento del envío ni avisos de devolución.

@@ -29,6 +29,8 @@ export type Tienda = {
   };
   precios: {
     sudaderaCentimos: number | null;
+    /** Precio de dos sudaderas, iguales o distintas. */
+    parejaCentimos: number | null;
     camisetaCentimos: number | null;
   };
   producto: {
@@ -66,7 +68,8 @@ export const tienda: Tienda = {
     registro: null,
   },
   precios: {
-    sudaderaCentimos: 5000,
+    sudaderaCentimos: 5990,
+    parejaCentimos: 10900,
     camisetaCentimos: null,
   },
   producto: {
@@ -82,7 +85,7 @@ export const tienda: Tienda = {
   },
   envio: {
     zonas: ['ES-peninsula', 'ES-baleares'],
-    tarifaCentimos: null,
+    tarifaCentimos: 0,
     gratisDesdeCentimos: null,
     plazoDiasLaborables: null,
   },

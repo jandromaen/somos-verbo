@@ -15,6 +15,7 @@
     "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "check:contenido": "tsx scripts/check-contenido.ts",
+    "printful:comprobar": "tsx --tsconfig tsconfig.json scripts/printful-comprobar.ts",
     "db:seed:generate": "tsx --tsconfig tsconfig.json scripts/generate-seed.ts"
   },
   "dependencies": {
