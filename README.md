@@ -47,7 +47,7 @@ Se hace una sola vez desde el panel de Cloudflare:
 2. Nombre del proyecto: `somos-verbo` (tiene que coincidir con `name` en `wrangler.jsonc`).
 3. **Build command:** `npx opennextjs-cloudflare build`
 4. **Deploy command:** `npx opennextjs-cloudflare deploy`
-5. En **Settings → Builds → Previews Base** (las vistas previas tienen su propia configuración): **Build command** `npx opennextjs-cloudflare build`, **Preview command** `npx wrangler preview` y la misma variable `NEXT_PUBLIC_SITE_URL` del paso 7. «Retry build» reutiliza la configuración anterior: tras cambiarla hay que subir un commit nuevo.
+5. En **Settings → Builds → Previews Base** (las vistas previas tienen su propia configuración): **Build command** `npx opennextjs-cloudflare build`, **Preview command** `npx wrangler preview` y la misma variable `NEXT_PUBLIC_SITE_URL` del paso 7. Cada rama guarda su propia copia al crearse: si ya existía, hay que cambiarla también en su vista previa, y luego subir un commit («Retry build» reutiliza la configuración anterior).
 6. **Builds for non-production branches:** activado.
 7. **Build variables:** añade `NEXT_PUBLIC_SITE_URL` con la URL `https://somos-verbo.<tu-subdominio>.workers.dev` y `NODE_VERSION` = `22`.
 8. Rama de producción: `main`.

@@ -9,6 +9,8 @@
   "workers_dev": true,
   // Cada versión subida desde una rama tiene su propia URL de vista previa.
   "preview_urls": true,
+  // `wrangler preview` exige este bloque; vacío, hereda todo lo de arriba.
+  "previews": {},
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
